@@ -1,0 +1,234 @@
+{
+  "info": {
+    "name": "Lab 3 - Student, Course & Inventory MVC API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "departmentId", "value": "" },
+    { "key": "courseId", "value": "" },
+    { "key": "studentId", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "productId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Departments",
+      "item": [
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Computer Science and Engineering\",\n  \"code\": \"CSE\",\n  \"headOfDepartment\": \"Dr. Ananya Rao\",\n  \"establishedYear\": 2005\n}"
+            },
+            "url": "{{baseUrl}}/departments"
+          }
+        },
+        {
+          "name": "Get All Departments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/departments" }
+        },
+        {
+          "name": "Get Department By ID (Populated)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/departments/{{departmentId}}" }
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headOfDepartment\": \"Dr. R. Krishnan\"\n}"
+            },
+            "url": "{{baseUrl}}/departments/{{departmentId}}"
+          }
+        },
+        {
+          "name": "Delete Department",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/departments/{{departmentId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Database Management Systems\",\n  \"code\": \"CS301\",\n  \"credits\": 4,\n  \"semester\": 5,\n  \"department\": \"CSE\",\n  \"instructor\": \"Prof. Meera Iyer\"\n}"
+            },
+            "url": "{{baseUrl}}/courses"
+          }
+        },
+        {
+          "name": "Get Courses (Filter by Department & Semester)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses?department=CSE&semester=5" }
+        },
+        {
+          "name": "Get Course By ID (with Enrolled Students)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses/{{courseId}}" }
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"credits\": 5\n}" },
+            "url": "{{baseUrl}}/courses/{{courseId}}"
+          }
+        },
+        {
+          "name": "Delete Course",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/courses/{{courseId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahul Sharma\",\n  \"email\": \"rahul.sharma@university.edu\",\n  \"rollNumber\": \"CSE2024001\",\n  \"department\": \"CSE\",\n  \"courses\": [\"CS301\"],\n  \"semester\": 5,\n  \"gpa\": 8.9\n}"
+            },
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Filter Students by Department (CSE)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students?department=CSE" }
+        },
+        {
+          "name": "Search Students by Name/Email (Rahul)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students?search=Rahul" }
+        },
+        {
+          "name": "Get Student By ID (Populated)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students/{{studentId}}" }
+        },
+        {
+          "name": "Get Student Enrolled Courses",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students/{{studentId}}/courses" }
+        },
+        {
+          "name": "Enroll Student in Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": \"{{courseId}}\"\n}" },
+            "url": "{{baseUrl}}/students/{{studentId}}/enroll"
+          }
+        },
+        {
+          "name": "Drop Course for Student",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{studentId}}/enroll/{{courseId}}" }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"semester\": 6,\n  \"gpa\": 9.1\n}" },
+            "url": "{{baseUrl}}/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/students/{{studentId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Inventory - Categories & Products",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Peripherals and computing hardware\"\n}"
+            },
+            "url": "{{baseUrl}}/categories"
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mechanical Keyboard Pro\",\n  \"sku\": \"ELEC-KB-001\",\n  \"category\": \"electronics\",\n  \"price\": 89.99,\n  \"stock\": 42,\n  \"reorderLevel\": 10,\n  \"supplier\": \"KeyTech Supply\"\n}"
+            },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Search & Filter Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?category=electronics&inStock=true&search=Keyboard"
+          }
+        },
+        {
+          "name": "Update Stock Level",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operation\": \"subtract\",\n  \"quantity\": 5\n}"
+            },
+            "url": "{{baseUrl}}/products/{{productId}}/stock"
+          }
+        },
+        {
+          "name": "Get Inventory Aggregation Report",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products/reports/inventory" }
+        }
+      ]
+    },
+    {
+      "name": "Validation & Error Cases",
+      "item": [
+        {
+          "name": "Invalid Student Payload (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"X\",\n  \"email\": \"not-an-email\",\n  \"semester\": 12\n}"
+            },
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Invalid ObjectId (400)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/students/invalid-id-123" }
+        }
+      ]
+    }
+  ]
+}
